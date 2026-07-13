@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1118" />
+    <title>MineLearning · 矿洞远征 v0.3</title>
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <div><p class="eyebrow">MINE EXPEDITION CONTROL</p><h1>MineLearning <small>v0.3</small></h1></div>
+        <div class="stage-strip">
+          <div><span>矿洞层数</span><strong>第 <b id="stage-level">1</b> 层</strong></div>
+          <div><span>关卡类型</span><strong id="stage-type">普通矿层</strong></div>
+          <div><span>清理进度</span><strong id="stage-progress">0%</strong></div>
+          <div><span>剩余矿脉</span><strong id="remaining-deposits">0</strong></div>
+          <div class="currency"><span>远征货币</span><strong>¤ <b id="currency">0</b></strong></div>
+        </div>
+        <div class="controls" aria-label="时间控制">
+          <button type="button" data-speed="0">暂停</button><button type="button" data-speed="1" class="active">1×</button><button type="button" data-speed="5">5×</button><button type="button" data-speed="20">20×</button>
+        </div>
+      </header>
+
+      <section id="boss-panel" class="boss-panel" hidden>
+        <strong>⚠ 核心矿脉</strong><span>剩余时间 <b id="boss-time">0.0s</b></span><span>生命值 <b id="boss-health">0 / 0</b></span>
+      </section>
+
+      <section class="game-shell">
+        <div id="game" aria-label="矿洞远征模拟画面"></div>
+        <aside>
+          <section class="panel-section"><p class="panel-label">WAREHOUSE</p><div class="inventory-grid">
+            <div><span>普通矿石</span><strong id="stock-common">0</strong></div><div><span>坚硬矿石</span><strong id="stock-hard">0</strong></div><div><span>水晶矿石</span><strong id="stock-crystal">0</strong></div>
+          </div></section>
+          <section class="panel-section"><p class="panel-label">PROCESSOR</p><dl class="metric-list">
+            <div><dt>状态</dt><dd id="processor-status">等待原料</dd></div><div><dt>当前矿石</dt><dd id="processor-type">—</dd></div><div><dt>进度</dt><dd id="processor-progress">0%</dd></div><div><dt>预计收益</dt><dd id="processor-yield">—</dd></div><div><dt>累计加工</dt><dd id="processed-count">0</dd></div><div><dt>工程加成</dt><dd id="engineer-bonus">+0%</dd></div>
+          </dl><div class="button-row"><button id="stop-processor" class="danger-button">停止处理机</button><button id="resume-processor" class="secondary-button">恢复处理机</button></div></section>
+          <section class="panel-section"><p class="panel-label">EXPEDITION UNITS</p><div id="robot-list"></div></section>
+        </aside>
+        <div id="settlement" class="settlement"><div><p>EXPEDITION REPORT</p><h2 id="settlement-title">本层完成</h2><span>即将进入下一层…</span></div></div>
+      </section>
+
+      <section class="management-shell">
+        <nav class="tabs"><button class="active" data-tab="overview">远征概览</button><button data-tab="player">主角升级</button><button data-tab="shop">机器人商店</button><button data-tab="tech">科技树</button></nav>
+        <div class="tab-panel overview" data-tab-panel="overview"><strong>主角控制</strong><span>WASD / 方向键移动 · 靠近矿脉按住空格采矿 · 自动拾取与卸货</span></div>
+        <div class="tab-panel" data-tab-panel="player" hidden><div id="player-upgrades"></div></div>
+        <div class="tab-panel" data-tab-panel="shop" hidden><div id="robot-shop" class="shop-grid"></div></div>
+        <div class="tab-panel" data-tab-panel="tech" hidden><div id="tech-tree" class="tech-grid"></div></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
